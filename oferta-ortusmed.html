@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta VoiceLink — Kujawsko-Pomorskie Centrum Wsparcia Psychologicznego</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gradient-start: #00D9FF;
+            --gradient-mid: #7B2CBF;
+            --gradient-end: #9D4EDD;
+            --text-dark: #1A1A1A;
+            --text-gray: #6B7280;
+        }
+
+        @page { size: A4; margin: 15mm; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background: #fff;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 18mm 20mm;
+            background: #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* Nagłówek strony */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .header-logo {
+            height: 100px;
+            width: auto;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .header-title {
+            font-size: 18pt;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .header-subtitle {
+            font-size: 10pt;
+            color: var(--text-gray);
+            margin-top: 4px;
+        }
+
+        .header-date {
+            font-size: 9pt;
+            color: var(--text-gray);
+            margin-top: 8px;
+        }
+
+        /* Sekcje dokumentu */
+        .block {
+            margin-bottom: 20px;
+        }
+
+        .block h2 {
+            font-size: 12pt;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, var(--gradient-start), var(--gradient-mid)) 1;
+        }
+
+        .block p, .block li {
+            font-size: 10pt;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .block ul {
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        /* Boxy czynności asystenta */
+        .scope-hero {
+            margin: 16px 0;
+            padding: 20px 24px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.06) 0%, rgba(123, 44, 191, 0.08) 100%);
+            border-radius: 14px;
+            border: 1px solid rgba(0, 217, 255, 0.25);
+        }
+
+        .scope-hero .lead {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        .scope-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .scope-card {
+            padding: 14px 16px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scope-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .scope-card.confirm {
+            background: linear-gradient(180deg, rgba(76, 175, 80, 0.08) 0%, rgba(76, 175, 80, 0.02) 100%);
+            border: 1px solid rgba(76, 175, 80, 0.35);
+        }
+        .scope-card.confirm::before { background: linear-gradient(90deg, #4CAF50, #81C784); }
+
+        .scope-card.cancel {
+            background: linear-gradient(180deg, rgba(244, 67, 54, 0.06) 0%, rgba(244, 67, 54, 0.02) 100%);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+        .scope-card.cancel::before { background: linear-gradient(90deg, #F44336, #E57373); }
+
+        .scope-card.reschedule {
+            background: linear-gradient(180deg, rgba(255, 152, 0, 0.08) 0%, rgba(255, 152, 0, 0.02) 100%);
+            border: 1px solid rgba(255, 152, 0, 0.4);
+        }
+        .scope-card.reschedule::before { background: linear-gradient(90deg, #FF9800, #FFB74D); }
+
+        .scope-card .title {
+            font-size: 9.5pt;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .scope-card .desc {
+            font-size: 9pt;
+            line-height: 1.45;
+            color: var(--text-gray);
+        }
+
+        .price-highlight {
+            margin: 14px 0;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.08) 0%, rgba(123, 44, 191, 0.12) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(123, 44, 191, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price-highlight .label {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .price-highlight .amount {
+            font-size: 16pt;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 12px;
+        }
+        .package {
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.06) 0%, rgba(123, 44, 191, 0.08) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(123, 44, 191, 0.25);
+            text-align: center;
+        }
+        .package-minutes {
+            font-size: 12pt;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .package-price {
+            margin-top: 6px;
+            font-size: 11pt;
+            font-weight: 600;
+            color: var(--gradient-mid);
+        }
+
+        /* Tabela */
+        .table-wrap {
+            margin: 12px 0;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            box-shadow: 0 2px 12px rgba(0, 217, 255, 0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10pt;
+        }
+
+        th, td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.12) 0%, rgba(123, 44, 191, 0.12) 100%);
+            font-weight: 700;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .col-price { text-align: right; font-weight: 600; color: var(--gradient-mid); }
+
+        .total-row td { font-weight: 700; padding-top: 12px; }
+
+        /* ===== Wykresy pionowe ===== */
+        .chart-section {
+            margin: 14px 0;
+            padding: 20px 24px;
+            background: linear-gradient(135deg, rgba(0,217,255,0.04) 0%, rgba(123,44,191,0.04) 100%);
+            border: 1px solid rgba(123,44,191,0.15);
+            border-radius: 14px;
+        }
+        .chart-title {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+        .chart-subtitle {
+            font-size: 9pt;
+            color: var(--text-gray);
+            margin-bottom: 16px;
+        }
+
+        /* Układ słupków */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 60px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .bar-chart-area {
+            height: 140px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 60px;
+        }
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .bar-value {
+            font-size: 10pt;
+            font-weight: 800;
+            margin-bottom: 6px;
+            white-space: nowrap;
+        }
+        .bar-value.negative { color: #E53935; }
+        .bar-value.positive {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-mid));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .bar {
+            width: 80px;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+        }
+        .bar.current {
+            background: linear-gradient(180deg, #EF5350 0%, #E53935 100%);
+            box-shadow: 0 4px 16px rgba(229,57,53,0.2);
+        }
+        .bar.voicelink {
+            background: linear-gradient(180deg, var(--gradient-start) 0%, var(--gradient-mid) 100%);
+            box-shadow: 0 4px 16px rgba(0,217,255,0.25);
+        }
+        .bar-labels-row {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 10px;
+        }
+        .bar-label-block {
+            text-align: center;
+            width: 100px;
+        }
+        .bar-label {
+            font-size: 8.5pt;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+        .bar-detail {
+            font-size: 7.5pt;
+            font-weight: 400;
+            color: var(--text-gray);
+            opacity: 0.75;
+            margin-top: 2px;
+        }
+
+        /* Wykres pakietów — 3 słupki (grid) */
+        .pkg-chart-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            text-align: center;
+        }
+        .pkg-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .pkg-bars-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: flex-end;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 6px;
+        }
+        .pkg-bars-row .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .bar.pkg {
+            width: 80px;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+        }
+        .bar.pkg-sm {
+            background: linear-gradient(180deg, #b39ddb 0%, var(--gradient-end) 100%);
+            box-shadow: 0 4px 14px rgba(157,78,221,0.15);
+        }
+        .bar.pkg-md {
+            background: linear-gradient(180deg, var(--gradient-start) 20%, var(--gradient-mid) 100%);
+            box-shadow: 0 4px 14px rgba(0,217,255,0.2);
+        }
+        .bar.pkg-lg {
+            background: linear-gradient(180deg, #00D9FF 0%, #00B4D8 100%);
+            box-shadow: 0 4px 14px rgba(0,217,255,0.25);
+        }
+        .bar-rate {
+            margin-top: 2px;
+            font-size: 8pt;
+            font-weight: 700;
+            color: var(--gradient-mid);
+            text-align: center;
+        }
+
+        /* Etykieta oszczędności */
+        .savings-badge {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 8px 18px;
+            background: linear-gradient(135deg, rgba(76,175,80,0.1) 0%, rgba(76,175,80,0.04) 100%);
+            border: 1px solid rgba(76,175,80,0.35);
+            border-radius: 10px;
+            font-size: 9.5pt;
+            font-weight: 700;
+            color: #2E7D32;
+        }
+
+        /* Harmonogram zwarty */
+        .timeline-compact {
+            margin-top: 8px;
+        }
+
+        .timeline-compact div {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 8px;
+            font-size: 10pt;
+        }
+
+        .timeline-compact .num {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 9pt;
+        }
+
+        /* Kontakt */
+        .contact {
+            margin-top: 16px;
+            padding: 14px 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--gradient-mid);
+            font-size: 10pt;
+        }
+
+        .contact strong { display: inline-block; min-width: 70px; }
+
+        /* Gradient activity cards */
+        .activity-card {
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(0,217,255,0.06) 0%, rgba(123,44,191,0.08) 100%);
+            border: 1px solid rgba(0,217,255,0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+        }
+        .activity-card .icon {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-mid));
+        }
+        .activity-card .icon svg {
+            width: 18px;
+            height: 18px;
+            fill: #fff;
+        }
+        .activity-card .title {
+            font-size: 10pt;
+            font-weight: 800;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-mid));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .activity-card .desc {
+            font-size: 9pt;
+            line-height: 1.5;
+            color: var(--text-gray);
+        }
+
+        @media (max-width: 520px) {
+            .scope-cards { grid-template-columns: 1fr; }
+            .packages { grid-template-columns: 1fr; }
+            .bar-chart, .bar-chart-packages { gap: 20px; }
+            .bar { width: 60px; }
+            .bar.pkg { width: 65px; }
+        }
+
+        @media print {
+            body { background: #fff; }
+            .page { box-shadow: none; margin: 0; padding: 15mm; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+
+        <header class="header">
+            <img src="logo.png" alt="VoiceLink" class="header-logo">
+            <div class="header-right">
+                <div class="header-title">Oferta dla <span class="gradient-text">Kujawsko-Pomorskiego Centrum Wsparcia Psychologicznego</span></div>
+                <div class="header-subtitle">Asystent głosowy AI — obsługa telefoniczna i rejestracja pacjentów</div>
+                <div class="header-date">Data oferty:  13.02.2026</div>
+            </div>
+        </header>
+
+        <div class="block">
+            <h2>1. Wprowadzenie</h2>
+            <p>Niniejsza oferta dotyczy wdrożenia asystenta głosowego VoiceLink w Kujawsko-Pomorskim Centrum Wsparcia Psychologicznego. Obejmuje zakres usług, szacunkowe koszty oraz harmonogram. Wartości i wykresy można doprecyzować po spotkaniu.</p>
+        </div>
+
+        <div class="block">
+            <h2>2. Zakres usług i czynności asystenta</h2>
+            <p>Wdrożenie jednorazowe obejmuje konfigurację asystenta AI oraz integrację z systemem rezerwacji. Asystent realizuje pełną <strong>obsługę połączeń przychodzących</strong> oraz <strong>oddzwanianie do pacjentów</strong> z listy oczekujących:</p>
+
+            <div style="margin: 16px 0;">
+                <div style="font-size: 10.5pt; font-weight: 700; color: var(--text-dark); margin-bottom: 14px;">Czynności asystenta</div>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;">
+                    <div class="activity-card">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg></div>
+                        <div class="title">Zarządzanie rezerwacjami</div>
+                        <div class="desc">Asystent rejestruje, potwierdza i anuluje wizyty pacjentów w systemie rezerwacji.</div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12zM7 9h2v2H7V9zm4 0h2v2h-2V9zm4 0h2v2h-2V9z"/></svg></div>
+                        <div class="title">Odpowiadanie na pytania</div>
+                        <div class="desc">Asystent udziela pacjentom informacji — godziny pracy, dostępność lekarzy, zakres usług.</div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M18 11l5-5-5-5v3h-4v4h4v3zm2 4.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg></div>
+                        <div class="title">Przekierowanie do recepcji</div>
+                        <div class="desc">W razie potrzeby asystent przekierowuje rozmowę do recepcji lub przekazuje informację do kontaktu zwrotnego.</div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9zm-1-14h2v5h-2V7zm0 7h2v2h-2v-2zM4.76 4.74L3.34 3.32A10.96 10.96 0 0 0 1.05 12h2c0-3.07 1.24-5.85 3.24-7.88l-.53-.38zM20.71 3.32l-1.42 1.42A8.932 8.932 0 0 1 20.95 12h2c0-3.48-1.62-6.59-4.24-8.68z"/></svg></div>
+                        <div class="title">Kontakt z listy oczekujących</div>
+                        <div class="desc">Gdy zwolni się miejsce — asystent <strong>kontaktuje się z pacjentami</strong> z listy oczekujących i informuje o dostępnym terminie.</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="margin-top: 12px;">Dodatkowo: obsługa wielojęzyczna, wsparcie wdrożeniowe i techniczne, comiesięczne raporty i spotkania przez pierwsze 6 miesięcy.</p>
+        </div>
+
+        <div class="block">
+            <h2>3. Pakiety minut</h2>
+
+            <div class="chart-section">
+                <div class="chart-title">Pakiety minut — abonament miesięczny</div>
+                <div class="chart-subtitle">Im większy pakiet, tym niższa stawka minutowa</div>
+                <div class="pkg-bars-row">
+                    <div class="bar-group">
+                        <div class="bar-value positive">0,60 zł / min</div>
+                        <div class="bar pkg pkg-sm" style="height: 120px;"></div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-value positive">0,50 zł / min</div>
+                        <div class="bar pkg pkg-md" style="height: 85px;"></div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-value positive">0,40 zł / min</div>
+                        <div class="bar pkg pkg-lg" style="height: 55px;"></div>
+                    </div>
+                </div>
+                <div class="pkg-bars-row" style="border: none; padding: 0; margin-top: 10px; align-items: start;">
+                    <div class="bar-group">
+                        <div class="bar-label">2 000 min</div>
+                        <div class="bar-rate">1 200 zł / mies.</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-label">3 000 min</div>
+                        <div class="bar-rate">1 500 zł / mies.</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-label">5 000 min</div>
+                        <div class="bar-rate">2 000 zł / mies.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2>4. Cennik</h2>
+            <div class="price-highlight">
+                <span class="label">Wdrożenie i integracja (jednorazowo)</span>
+                <span class="amount">7 500 zł netto</span>
+            </div>
+            <p style="font-size: 9.5pt; color: var(--text-gray); margin-top: -4px;">Czynności asystenta: odbieranie połączeń, udzielanie informacji, zarządzanie rezerwacjami, przekierowania do recepcji, oddzwanianie do pacjentów z listy oczekujących.</p>
+            <p style="margin-top: 14px;"><strong>Abonament miesięczny — pakiety minut:</strong></p>
+            <div class="packages">
+                <div class="package">
+                    <div class="package-minutes">2 000 min</div>
+                    <div class="package-price">1 200 zł netto / mies.</div>
+                    <div class="bar-rate" style="margin-top:4px;">0,60 zł / min</div>
+                </div>
+                <div class="package">
+                    <div class="package-minutes">3 000 min</div>
+                    <div class="package-price">1 500 zł netto / mies.</div>
+                    <div class="bar-rate" style="margin-top:4px;">0,50 zł / min</div>
+                </div>
+                <div class="package">
+                    <div class="package-minutes">5 000 min</div>
+                    <div class="package-price">2 000 zł netto / mies.</div>
+                    <div class="bar-rate" style="margin-top:4px;">0,40 zł / min</div>
+                </div>
+            </div>
+
+            <p style="margin-top: 16px;"><strong>SMS — stawka jednostkowa:</strong></p>
+            <div class="price-highlight" style="margin-top: 8px;">
+                <span class="label">Stawka za SMS</span>
+                <span class="amount">0,22 zł / SMS</span>
+            </div>
+            <p style="font-size: 9.5pt; color: var(--text-gray); margin-top: -2px;">Przykład: 1 200 SMS / mies. = <strong>264 zł netto / mies.</strong></p>
+
+            <p style="margin-top: 20px;"><strong>Podsumowanie kosztów miesięcznych (przykład):</strong></p>
+            <div class="table-wrap" style="margin-top: 8px;">
+                <table>
+                    <tr>
+                        <th>Pozycja</th>
+                        <th class="col-price">Kwota netto</th>
+                    </tr>
+                    <tr>
+                        <td>Wdrożenie i integracja (jednorazowo)</td>
+                        <td class="col-price">7 500 zł</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="font-weight: 700; padding-top: 14px; border-bottom: none; font-size: 9.5pt; color: var(--text-gray);">Koszty miesięczne (przykład: pakiet 5 000 min + 1 200 SMS):</td>
+                    </tr>
+                    <tr>
+                        <td>Pakiet 2 000 min</td>
+                        <td class="col-price">1 200 zł / mies.</td>
+                    </tr>
+                    <tr>
+                        <td>Pakiet 3 000 min</td>
+                        <td class="col-price">1 500 zł / mies.</td>
+                    </tr>
+                    <tr>
+                        <td>Pakiet 5 000 min</td>
+                        <td class="col-price">2 000 zł / mies.</td>
+                    </tr>
+                    <tr>
+                        <td>SMS (1 200 szt. × 0,22 zł)</td>
+                        <td class="col-price">264 zł / mies.</td>
+                    </tr>
+                    <tr class="total-row" style="border-top: 2px solid rgba(0,217,255,0.3);">
+                        <td style="border-top: 2px solid rgba(0,217,255,0.3);">Razem miesięcznie (pakiet 5 000 min + SMS)</td>
+                        <td class="col-price" style="border-top: 2px solid rgba(0,217,255,0.3); font-size: 12pt;">2 264 zł / mies.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        
+
+    </div>
+
+</body>
+</html>
